@@ -8,7 +8,14 @@ import numpy as np
 import os
 import re
 
-app = Flask(__name__)
+# Base directory for paths
+base_dir = os.path.abspath(os.path.dirname(__file__))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(base_dir, "templates"),
+    static_folder=os.path.join(base_dir, "static")
+)
 
 # Custom Jinja filter for extracting year from movie title
 @app.template_filter('regex_search')
